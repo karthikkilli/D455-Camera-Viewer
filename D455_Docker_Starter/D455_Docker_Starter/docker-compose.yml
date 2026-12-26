@@ -1,0 +1,22 @@
+services:
+  d455-viewer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: d455-viewer:latest
+    container_name: d455-viewer
+
+    # Convenience for initial USB-camera testing; broad device access.
+    privileged: true
+
+    environment:
+      DISPLAY: ${DISPLAY}
+      QT_X11_NO_MITSHM: "1"
+
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - /dev/bus/usb:/dev/bus/usb
+
+    stdin_open: true
+    tty: true
+    restart: "no"
